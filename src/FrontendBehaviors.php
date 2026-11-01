@@ -28,7 +28,7 @@ class FrontendBehaviors
         $piwik_ips         = $settings->getStr('piwik_ips', false);
         $piwik_fancy       = $settings->getBool('piwik_fancy', false);
 
-        if (!$piwik_service_uri || !$piwik_site) {
+        if ($piwik_service_uri === '' || $piwik_site === 0) {
             return '';
         }
 
@@ -48,7 +48,7 @@ class FrontendBehaviors
         # Check for 404 response
         $h = headers_list();
         foreach ($h as $v) {
-            if (preg_match('/^status: 404/i', $v)) {
+            if ((bool) preg_match('/^status: 404/i', $v)) {
                 $action = '404 Not Found/' . $action;
             }
         }

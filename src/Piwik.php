@@ -91,7 +91,7 @@ class Piwik
         ]);
 
         $curl = curl_init();
-        if ($curl) {
+        if ($curl !== false) {
             curl_setopt_array($curl, [
                 CURLOPT_URL            => $this->api_base . '?' . $qs,
                 CURLOPT_RETURNTRANSFER => true,
@@ -165,7 +165,7 @@ class Piwik
         ]);
 
         $curl = curl_init();
-        if ($curl) {
+        if ($curl !== false) {
             curl_setopt_array($curl, [
                 CURLOPT_URL            => $this->api_base . '?' . $qs,
                 CURLOPT_RETURNTRANSFER => true,
@@ -220,13 +220,13 @@ class Piwik
             throw new Exception('Invalid Matomo Base URI.');
         }
 
-        if (!preg_match('/^[a-f0-9]{32}$/i', $token)) {
+        if (!(bool) preg_match('/^[a-f0-9]{32}$/i', $token)) {
             throw new Exception('Invalid Matomo Token.');
         }
 
         $base = (string) preg_replace('/\?(.*)$/', '', $base);
-        if (!preg_match('/index\.php$/', $base)) {
-            if (!preg_match('/\/$/', $base)) {
+        if (!(bool) preg_match('/index\.php$/', $base)) {
+            if (!(bool) preg_match('/\/$/', $base)) {
                 $base .= '/';
             }
 
@@ -248,7 +248,7 @@ class Piwik
         $exception = new Exception(__('Invalid Service URI.'));
 
         $p = parse_url($uri);
-        if (!$p) {
+        if ($p === false) {
             $p = [];
         }
 

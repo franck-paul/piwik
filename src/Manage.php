@@ -88,7 +88,7 @@ class Manage
                 $settings->put('piwik_service_uri', $piwik_service_uri);
 
                 # More stuff to set
-                if ($piwik_uri && isset($_POST['piwik_site'])) {
+                if ($piwik_uri !== '' && isset($_POST['piwik_site'])) {
                     $piwik_site  = is_numeric($piwik_site = $_POST['piwik_site']) ? (int) $piwik_site : -1;
                     $piwik_ips   = isset($_POST['piwik_ips'])   && is_string($piwik_ips = $_POST['piwik_ips']) ? $piwik_ips : '';
                     $piwik_fancy = isset($_POST['piwik_fancy']) && is_bool($piwik_fancy = $_POST['piwik_fancy']) && $piwik_fancy;
