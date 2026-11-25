@@ -149,10 +149,8 @@ class Piwik
      *
      * @param      string  $name   The name
      * @param      string  $url    The url
-     *
-     * @return     mixed
      */
-    public function addSite(string $name, string $url)
+    public function addSite(string $name, string $url): mixed
     {
         $res = null;
 
