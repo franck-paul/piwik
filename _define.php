@@ -18,9 +18,9 @@ if (isset($this) && is_object($this) && method_exists($this, 'registerModule') &
         'Matomo',
         'Matomo (ex Piwik) statistics integration',
         'Olivier Meunier',
-        '3.1',
+        '3.2',
         [
-            'date'        => '2025-09-07T15:51:45+03.1',
+            'date'        => '2025-09-07T15:51:45+03.2',
             'requires'    => [['core', '2.39']],
             'type'        => 'plugin',
             'permissions' => 'My',
