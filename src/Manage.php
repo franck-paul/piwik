@@ -11,6 +11,7 @@
  * @copyright Franck Paul contact@open-time.net
  * @copyright GPL-2.0 https://www.gnu.org/licenses/gpl-2.0.html
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\piwik;
@@ -188,7 +189,10 @@ class Manage
             }
         }
 
-        App::backend()->page()->openModule(My::name());
+        App::backend()->page()->openModule(
+            My::name(),
+            App::backend()->page()->jsConfirmClose('piwik', 'piwik_create')
+        );
 
         echo App::backend()->page()->breadcrumb(
             [
@@ -237,7 +241,8 @@ class Manage
         }
 
         $stats = (new None());
-        if ($no_piwik_sites === false
+        if (
+            $no_piwik_sites === false
             && $piwik_sites !== []
             && $piwik_site  !== -1
         ) {
@@ -284,7 +289,7 @@ class Manage
                         $stats,
                     ]),
             ])
-        ->render();
+            ->render();
 
         if ($no_piwik_sites === false) {
             echo (new Form('piwik_create'))
@@ -317,7 +322,7 @@ class Manage
                             ]),
                         ]),
                 ])
-            ->render();
+                ->render();
         }
 
         App::backend()->page()->helpBlock('piwik');
