@@ -212,7 +212,7 @@ class Piwik
      *
      * @return     string     The service uri.
      */
-    public static function getServiceURI(string &$base, string $token): string
+    public static function getServiceURI(string &$base, #[\SensitiveParameter] string $token): string
     {
         if ($base === '') {
             throw new Exception('Invalid Matomo Base URI.');
@@ -241,7 +241,7 @@ class Piwik
      * @param      string  $base   The base
      * @param      string  $token  The token
      */
-    public static function parseServiceURI(string &$uri, string &$base, string &$token): void
+    public static function parseServiceURI(string &$uri, string &$base, #[\SensitiveParameter] string &$token): void
     {
         $exception = new Exception(__('Invalid Service URI.'));
 
